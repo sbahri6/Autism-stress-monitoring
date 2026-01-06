@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Logger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="home-view" class="container">
+        <header>
+            <h1>Recent Entries</h1>
+            <a href="#" onclick="showLogPage()" class="view-all">Log Stress +</a>
+        </header>
+        
+        <div id="entries-list">
+            <div class="loading">Loading entries...</div>
+        </div>
+        
+        <button class="fab" onclick="showLogPage()">+ Log Stress</button>
+    </div>
+
+    <div id="log-view" class="container hidden">
+        <header>
+            <span class="close-btn" onclick="showHome()">✕</span>
+            <h1>Log Stress</h1>
+        </header>
+
+        <div class="card">
+            <h2>How stressed are you feeling?</h2>
+            <div class="slider-container">
+                <div class="score-display" id="score-val">5</div>
+                <input type="range" min="1" max="10" value="5" id="stress-slider">
+                <div class="slider-labels">
+                    <span>Low</span>
+                    <span>High</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>How are you feeling?</h2>
+            <div class="tags" id="feelings-tags">
+                <button class="tag" onclick="toggleTag(this)">Calm</button>
+                <button class="tag" onclick="toggleTag(this)">Anxious</button>
+                <button class="tag" onclick="toggleTag(this)">Happy</button>
+                <button class="tag" onclick="toggleTag(this)">Sad</button>
+                <button class="tag" onclick="toggleTag(this)">Stressed</button>
+                <button class="tag" onclick="toggleTag(this)">Overwhelmed</button>
+                <button class="tag" onclick="toggleTag(this)">Frustrated</button>
+                <button class="tag" onclick="toggleTag(this)">Tired</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>What were you doing?</h2>
+            <div class="tags" id="activity-tags">
+                <button class="tag single-select" onclick="selectActivity(this)">Work</button>
+                <button class="tag single-select" onclick="selectActivity(this)">Meeting</button>
+                <button class="tag single-select" onclick="selectActivity(this)">Social</button>
+                <button class="tag single-select" onclick="selectActivity(this)">Family</button>
+                <button class="tag single-select" onclick="selectActivity(this)">Exercise</button>
+                <button class="tag single-select" onclick="selectActivity(this)">Sleep</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Add a note (optional)</h2>
+            <textarea id="note-input" placeholder="What triggered this stress? Any thoughts..."></textarea>
+        </div>
+
+        <button class="save-btn" onclick="saveEntry()">Save Entry</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
